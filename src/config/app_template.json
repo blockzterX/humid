@@ -1,0 +1,16 @@
+{
+  "ssid": "SSID",
+  "net_key": "pass",
+  "uuid": "a unique UUID of your choice",
+  "api_proto": "http",
+  "api_host": "api host",
+  "api_port": 8081,
+  "api_path": "api/v1/temp_hum",
+  "api_user": "api user",
+  "api_pass": "api pass",
+  "ip_type": "TH_SENSOR",
+  "temp_scale": "F",
+  "status_led_pin": 28,
+  "sensor_pin": 21,
+  "requests_freq_in_minutes": 10
+}
