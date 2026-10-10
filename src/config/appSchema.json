@@ -1,0 +1,59 @@
+{
+  "type": "object",
+  "title": "app",
+  "description": "Auto generated JSON schema based on the 'app' file",
+  "properties": {
+    "status_led_pin": {
+      "type": "string",
+      "description": "Use 'LED' name"
+    },
+    "api_host": {
+      "type": "string",
+      "description": "API Host to whom we will send the data."
+    },
+    "net_key": {
+      "type": "string",
+      "description": "Wireless Access Point password/key."
+    },
+    "requests_freq_in_minutes": {
+      "type": "number",
+      "description": "Number of minutes to wait before measuring and sending to server."
+    },
+    "ip_type": {
+      "description": "IP Sensor type: TH_SENSOR (Temperature/Humidity)",
+      "type": "string"
+    },
+    "ssid": {
+      "type": "string",
+      "description": "Wireless Access Point (SSID)"
+    },
+    "uuid": {
+      "type": "string",
+      "description": "a unique identifier for this device (must be a UUID)"
+    },
+    "api_path": {
+      "type": "string"
+    },
+    "api_port": {
+      "type": "number"
+    },
+    "api_pass": {
+      "type": "string"
+    },
+    "sensor_pin": {
+      "type": "number",
+      "description": "The Pin number is a reference to the nn of the GPIOnn to which we attached our sensor"
+    },
+    "api_user": {
+      "type": "string",
+      "description": "API Username"
+    },
+    "api_proto": {
+      "type": "string"
+    },
+    "temp_scale": {
+      "type": "string",
+      "description": "(F) Fahrenheit or (C) Celsius"
+    }
+  }
+}

@@ -17,7 +17,7 @@ net = wifi.WiFi(app_config['ssid'], app_config['net_key'], app_config['uuid'],
                 )
 
 print("Using Sensor Pin:     ", app_config['sensor_pin'])
-sensor = dht.DHT22(Pin.cpu.GPIO16)
+sensor = dht.DHT22(app_config['sensor_pin'])  # GPIO0nn not the pin # on the board
 
 print("Using LED Status Pin: ", app_config['status_led_pin'])
 led = Pin(app_config['status_led_pin'], Pin.OUT)  # 28

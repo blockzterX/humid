@@ -10,7 +10,7 @@
   "api_pass": "api pass",
   "ip_type": "TH_SENSOR",
   "temp_scale": "F",
-  "status_led_pin": 28,
-  "sensor_pin": 21,
+  "status_led_pin": "LED",
+  "sensor_pin": 16,
   "requests_freq_in_minutes": 10
 }
