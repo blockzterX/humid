@@ -7,7 +7,7 @@ from time import sleep
 class WiFi:
     HEADERS = {"Content-Type": "application/json", "Accept": "application/json", "User-Agent": "Picofuente/1.0"}
 
-    def __init__(self, ssid, host_key, uuid, api_proto, api_host, api_port, api_sensors_path):
+    def __init__(self, ssid, host_key, uuid, api_proto, api_host, api_port, api_sensors_path, connect_max_tries, connect_wait_factor):
         self._ssid = ssid
         self._host_key = host_key
         self._wlan = network.WLAN(network.STA_IF)
@@ -16,14 +16,28 @@ class WiFi:
         self._api_host = api_host
         self._api_port = api_port
         self._api_sensors_path = api_sensors_path
+        self._connect_max_tries = connect_max_tries
+        self._connect_wait_factor = connect_wait_factor
 
     def connect(self):
         self._wlan.active(True)
         print('WiFi initialized: {}'.format(self._wlan))
         self._wlan.connect(self._ssid, self._host_key)
-        while not self._wlan.isconnected():
-            print('Waiting to connection...')
-            sleep(1)
+
+        cnt = 1
+        wait_secs = 1
+        # cnt_thresh = 5
+        while not self._wlan.isconnected() and cnt < self._connect_max_tries:
+            print('{} of {}: Waiting to connection({})... '.format(cnt, self._connect_max_tries, wait_secs))
+            cnt += 1
+            sleep(wait_secs)
+            wait_secs *= self._connect_wait_factor
+
+        if not self._wlan.isconnected():
+            print('Not connected to {}'.format(self._wlan.ifconfig()[0]))
+            self.disconnect()
+            raise ConnectionError()
+
         print('connected to {}'.format(self._wlan.ifconfig()[0]))
 
     def disconnect(self):
@@ -37,9 +51,11 @@ class WiFi:
 
         try:
             print('Logging in...')
-            r = requests.post(self.mk_auth_url(), json={'username': api_user, 'password': api_pass})
+            url = self.mk_auth_url()
+            print('LOGIN: URL: {}'.format(url))
+            r = requests.post(url, json={'username': api_user, 'password': api_pass})
             print('LOGIN: {}'.format(r.text))
-            print('LOGIN: ', r)
+            # print('LOGIN: JSON=', r.json())
         except Exception as e:
             print('ERROR: {}'.format(e))
             return ""
@@ -70,4 +86,4 @@ class WiFi:
     def mk_url(self):
         return '{}://{}:{}/{}/{}'.format(self._api_proto, self._api_host, self._api_port, self._api_sensors_path, self._uuid)
     def mk_auth_url(self):
-        return '{}://{}:{}/auth/login'.format(self._api_proto, self._api_host, self._api_port)
+        return '{}://{}:{}/auth/qlogin'.format(self._api_proto, self._api_host, self._api_port)

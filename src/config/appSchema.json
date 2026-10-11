@@ -54,6 +54,14 @@
     "temp_scale": {
       "type": "string",
       "description": "(F) Fahrenheit or (C) Celsius"
+    },
+    "connect_max_tries": {
+      "type": "number",
+      "description": "Max number of times to try to connect to WiFi"
+    },
+    "connect_wait_factor": {
+      "type": "number",
+      "description": "Waiting factor applied to each subsequent try"
     }
   }
 }

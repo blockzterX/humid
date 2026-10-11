@@ -12,5 +12,7 @@
   "temp_scale": "F",
   "status_led_pin": "LED",
   "sensor_pin": 16,
-  "requests_freq_in_minutes": 10
+  "requests_freq_in_minutes": 10,
+  "connect_max_tries": 5,
+  "connect_wait_factor": 2
 }

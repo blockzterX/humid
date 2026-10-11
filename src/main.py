@@ -13,7 +13,8 @@ print(sys.implementation)
 print("READ: {}", app_config)
 # WiFi(self, ssid, host_key, uuid, brd_host, brd_port, api_proto, api_host, api_port, api_sensors_path):
 net = wifi.WiFi(app_config['ssid'], app_config['net_key'], app_config['uuid'],
-                app_config['api_proto'], app_config['api_host'], app_config['api_port'], app_config['api_path']
+                app_config['api_proto'], app_config['api_host'], app_config['api_port'], app_config['api_path'],
+                app_config['connect_max_tries'], app_config['connect_wait_factor']
                 )
 
 print("Using Sensor Pin:     ", app_config['sensor_pin'])
@@ -49,7 +50,8 @@ while True:
         token = net.login(app_config['api_user'], app_config['api_pass'])
         net.put(data, token)
         net.disconnect()
-    except:
+    except Exception as e:
+        print('ERROR: {}'.format(e))
         had_error = True
         pass
 
