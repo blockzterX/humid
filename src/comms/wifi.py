@@ -3,6 +3,8 @@ import network
 import requests
 from time import sleep
 
+from comms.comms_exception import WiFiConnectError
+
 
 class WiFi:
     HEADERS = {"Content-Type": "application/json", "Accept": "application/json", "User-Agent": "Picofuente/1.0"}
@@ -36,7 +38,7 @@ class WiFi:
         if not self._wlan.isconnected():
             print('Not connected to {}'.format(self._wlan.ifconfig()[0]))
             self.disconnect()
-            raise ConnectionError()
+            raise WiFiConnectError('WiFi connection failed', self._ssid, self._connect_max_tries)
 
         print('connected to {}'.format(self._wlan.ifconfig()[0]))
 
