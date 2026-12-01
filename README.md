@@ -98,5 +98,5 @@ Copy the contents of `src/` to the MicroPython board so that `main.py` and `conf
 
 ## TODO
 - Add support for https, certificates, etc.
-- Explain the led blink patterns in more detail.
+- Explain the LED blink patterns in more detail.
 - Tie used API endpoints to other repository code for testing and development.
