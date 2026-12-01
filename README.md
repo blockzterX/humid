@@ -61,13 +61,13 @@ The example values in `app_template.json` are placeholders. `app.json` is local 
 
 ## API behavior
 
-The application posts credentials to:
+The application posts credentials to, obtains a Bearer token, and then sends readings to the API. The login endpoint is:
 
 ```text
 POST {api_proto}://{api_host}:{api_port}/auth/qlogin
 ```
 
-It then sends readings to:
+Utilizing a Bearer token, the application then sends readings to:
 
 ```text
 PUT {api_proto}://{api_host}:{api_port}/{api_path}/{uuid}
@@ -95,3 +95,8 @@ Copy the contents of `src/` to the MicroPython board so that `main.py` and `conf
 - `app.json` is currently listed as a repository file; keep real secrets out of source control and rotate credentials if they have been exposed.
 - Wi-Fi connection waits grow exponentially using `connect_wait_factor`.
 - Any authentication or sensor/API exception is printed to the MicroPython console and triggers the error LED sequence.
+
+## TODO
+- Add support for https, certificates, etc.
+- Explain the led blink patterns in more detail.
+- Tie used API endpoints to other repository code for testing and development.
