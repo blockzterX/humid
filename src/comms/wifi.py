@@ -30,7 +30,7 @@ class WiFi:
         wait_secs = 1
         # cnt_thresh = 5
         while not self._wlan.isconnected() and cnt < self._connect_max_tries:
-            print('{} of {}: Waiting to connection({})... '.format(cnt, self._connect_max_tries, wait_secs))
+            print('{} of {}: Waiting for connection({})... '.format(cnt, self._connect_max_tries, wait_secs))
             cnt += 1
             sleep(wait_secs)
             wait_secs *= self._connect_wait_factor
